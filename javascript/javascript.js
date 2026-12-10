@@ -2,7 +2,7 @@
 const snow = document.getElementById("snow");
 
 if (snow) {
-    const numberOfSnowflakes = 50;
+    const numberOfSnowflakes = 150;
 
     for (let i = 0; i < numberOfSnowflakes; i++) {
         const snowflake = document.createElement("div");
