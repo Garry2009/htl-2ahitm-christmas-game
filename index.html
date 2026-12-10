@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UE06 - SliderGame</title>
+    <link rel="stylesheet" type="text/css" href="styles/styles.css" media="screen">
+    <link rel="icon" type="image/png" href="#">
+    <script src="./javascript/javascript.js" defer></script>
+</head>
+<body>
+    <div id="snow"></div>
+
+    <div id="decorations">
+        <img id="lantern01" src="./images/lantern.png" alt="Lantern01">
+        <img id="lantern02" src="./images/lantern.png" alt="Lantern02">
+        <img id="tree01" src="./images/tree01.png" alt="Tree01">
+        <img id="tree02" src="./images/tree02.png" alt="Tree02">
+        <img id="tree04" src="./images/tree01.png" alt="Tree03">
+        <img id="tree03" src="./images/tree02.png" alt="Tree04">
+        <img id="tree05" src="./images/tree02.png" alt="Tree05">
+        <img id="tree06" src="./images/tree02.png" alt="Tree06">
+    </div>
+
+    <header>
+        <h1 id="scorebar">🎅0</h1>
+        <h1 id="healthbar">💖💖💖</h1>
+    </header>
+
+    <div id="game">
+        <div id="player"></div>
+    </div>
+
+    <div id="startGameOverScreen">
+        <img src="./images/logo.png" alt="Logo">
+        <p id="score">🎅0</p>
+        <h1 id="startGameButton" onclick="startGame()">Save Christmas</h1>
+    </div>
+</body>
+</html>

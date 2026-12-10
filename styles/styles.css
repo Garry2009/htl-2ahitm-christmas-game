@@ -1,0 +1,362 @@
+/*////////////////////////////// GENERAL SETTINGS /////////////////////////*/
+@font-face {
+    font-family: 'CuteFont';
+    src: url("./../fonts/QilkaBold.otf");
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    background: url("./../images/background.png") no-repeat;
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'CuteFont';
+    color: white;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    touch-action: none;
+}
+
+#game {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#player {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    backdrop-filter: blur(5px);
+    width: 100%;
+    z-index: 5;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/*////////////////////////////// GAME /////////////////////////*/
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    overflow: hidden;
+    transition: filter 0.25s;
+}
+
+/*////////////////////////////// DECORATIONS /////////////////////////*/
+#snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -5vh;
+    color: white;
+    font-size: 100px;
+    opacity: 0.8;
+    filter: blur(var(--blur));
+    animation: snowFlicker var(--flicker-duration) ease-in-out infinite, snowFall var(--fall-duration) linear infinite;
+    animation-delay: var(--flicker-delay), var(--fall-delay);
+}
+
+#game.boost {
+    filter: brightness(2.5) saturate(5);
+}
+
+#game.boost .item, #game.boost .lose, #game.boost .double, #game.boost .heal {
+    animation: speedEffect 0.15s infinite alternate;
+}
+
+#decorations {
+    position: absolute;
+    height: 100vh;
+    width: 100vw;
+}
+#decorations img {
+    position: absolute;
+    user-select: none;
+}
+
+#lantern01 {
+    width: 25vw;
+    z-index: 5;
+    animation: lanternSway 2.5s ease-in-out infinite;
+    left: -2.5vw;
+    top: 12.5vw;
+    transform-origin: center -10px;
+    filter: drop-shadow(0 0 25px rgba(255, 180, 50, 0.673)) drop-shadow(0 0 25px rgba(255, 140, 0, 0.569)) drop-shadow(0 0 30px rgba(255, 102, 0, 0.579));
+}
+#lantern02 {
+    transform: scaleX(-1);
+    width: 25vw;
+    z-index: 5;
+    animation: lanternSway 2.5s ease-in-out infinite;
+    animation-delay: 0.75s;
+    left: 75vw;
+    top: 12.5vw;
+    transform-origin: center -10px;
+    filter: drop-shadow(0 0 25px rgba(255, 180, 50, 0.673)) drop-shadow(0 0 25px rgba(255, 140, 0, 0.569)) drop-shadow(0 0 30px rgba(255, 102, 0, 0.579));
+}
+
+#tree01, #tree02, #tree03, #tree04, #tree05, #tree06 {
+    transform-origin: 50% 100%;
+    animation: treeSway 2.5s ease-in-out infinite;
+}
+
+#tree01 {
+    left: -20vw;
+    bottom: -2.5vw;
+    width: 50%;
+}
+#tree02 {
+    animation-delay: 0.5s;
+    left: -15vw;
+    bottom: -2.5vw;
+    width: 35%;
+}
+#tree03 {
+    animation-delay: 1s;
+    left: 80vw;
+    bottom: -2.5vw;
+    width: 35%;
+}
+#tree04 {
+    animation-delay: 1.5s;
+    left: 67.5vw;
+    bottom: -2.5vw;
+    width: 50%;
+}
+#tree05 {
+    animation-delay: 1.75s;
+    left: 5vw;
+    bottom: -3.5vw;
+    width: 30%;
+}
+#tree06 {
+    animation-delay: 2.25s;
+    left: 65vw;
+    bottom: -3.5vw;
+    width: 30%;
+}
+
+/*////////////////////////////// ANIMATIONS /////////////////////////*/
+@keyframes speedEffect {
+    from {filter: brightness(1);}
+    to {filter: brightness(2.5);}
+}
+
+@keyframes snowFlicker {
+    0% {opacity: 0.8;}
+    50% {opacity: 0.25;}
+    100% {opacity: 0.8;}
+}
+@keyframes snowFall {
+    0% {transform: translate(0, -5vh) rotate(0deg);}
+    100% {transform: translate(20vw, 110vh) rotate(360deg);}
+}
+
+@keyframes lanternSway {
+    0%, 100% {transform: rotate(-8deg);}
+    50% {transform: rotate(8deg);}
+}
+
+@keyframes treeSway {
+    0%, 100% {transform: rotate(-5deg);}
+    33% {transform: rotate(3deg);}
+    66% {transform: rotate(5deg);}
+}
+
+/*////////////////////////////// RAGE MODE /////////////////////////*/
+#game.rage {
+    filter: brightness(1.5) saturate(3) contrast(1.3);
+    animation: rageScreen 0.2s infinite alternate;
+    box-shadow: inset 0 0 100px red;
+}
+#game.rage::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    background:repeating-linear-gradient(115deg, transparent 0px, transparent 40px, rgba(255, 0, 0, 0.15) 42px, transparent 50px);
+    animation: rageLines 0.15s linear infinite;
+}
+#game.rage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(circle, transparent 30%, rgba(255, 0, 0, 0.35) 100%);
+    animation: rageFlash 0.3s infinite alternate;
+}
+#game.rage #player {
+    animation: ragePlayer 0.15s infinite alternate;
+    filter: drop-shadow(0 0 15px red) drop-shadow(0 0 30px orange) drop-shadow(0 0 50px yellow);
+}
+#game.rage .item, #game.rage .lose, #game.rage .double, #game.rage .booster, #game.rage .heal {
+    animation: rageItems 0.12s infinite alternate;
+    filter: drop-shadow(0 0 10px red) drop-shadow(0 0 20px orange);
+}
+#game.rage .item::after, #game.rage .lose::after, #game.rage .double::after, #game.rage .booster::after, #game.rage .heal::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 5px;
+    height: 30px;
+    background: linear-gradient(to top, transparent, white);
+    opacity: 0.8;
+    animation: speedLines 0.15s infinite;
+}
+
+@keyframes rageScreen {
+    0% {filter: brightness(1.3) saturate(3);}
+    100% {filter: brightness(2) saturate(5);}
+}
+@keyframes rageLines {
+    0% {transform: translateY(-50px);}
+    100% {transform: translateY(50px);}
+}
+@keyframes rageFlash {
+    0% {opacity: 0.2;}
+    100% {opacity: 0.8;}
+}
+@keyframes ragePlayer {
+    0% {transform: scale(1) rotate(-2deg);}
+    100% {transform: scale(1.12) rotate(2deg);}
+}
+@keyframes rageItems {
+    0% {transform: scale(1) rotate(-5deg);}
+    100% {transform: scale(1.2) rotate(5deg);}
+}
+@keyframes speedLines {
+    0% {opacity: 0;transform: translateY(0);}
+    100% {opacity: 1;transform: translateY(-25px);}
+}
+
+/*////////////////////////////// PLAYER /////////////////////////*/
+#player {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: url("./../images/christmasMan.png") no-repeat;
+    background-size: cover;
+    z-index: 2;
+    filter: drop-shadow(0 0 25px rgba(255, 180, 50, 0.673)) drop-shadow(0 0 25px rgba(255, 140, 0, 0.569)) drop-shadow(0 0 30px rgba(255, 102, 0, 0.579));
+}
+
+#scorebar {
+    font-size: 10vw;
+    text-align: left;
+}
+#healthbar {
+    font-size: 10vw;
+    text-align: right;
+}
+
+/*////////////////////////////// ITEMS /////////////////////////*/
+.item, .lose, .double, .booster, .heal {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    z-index: 2;
+}
+
+.item {
+    background: url("./../images/sugar01.png") no-repeat;
+    background-size: cover;
+}
+
+.lose {
+    background: url("./../images/angryStone.png") no-repeat;
+    background-size: cover;
+}
+
+.double {
+    background: url("./../images/sugar02.png") no-repeat;
+    background-size: cover;
+}
+
+.booster {
+    background: url("./../images/booster.png") no-repeat;
+    background-size: cover;
+}
+
+.heal {
+    background: url("./../images/heal.png") no-repeat;
+    background-size: cover;
+}
+
+/*////////////////////////////// START / GAME-OVER SCREEN /////////////////////////*/
+#startGameOverScreen {
+    backdrop-filter: blur(25px);
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+#startGameOverScreen img {
+    width: 75%;
+    margin: auto;
+    margin-left: 12.5%;
+    margin-top: 12.5%;
+}
+#score {
+    font-size: 25vw;
+    text-align: center;
+}
+#startGameButton {
+    user-select: none;
+    transition: all 0.2s ease-in-out;
+    width: min-content;
+    height: min-content;
+    border-radius: 15vw;
+    padding: 5vw;
+    text-align: center;
+    margin: auto;
+    font-size: 15vw;
+    background: linear-gradient(135deg, #7b19c9 0%, #a52be8 35%, #e85a9b 65%, #ff9b24 100%);
+    box-shadow: 0 5px 0 #4b147c, 0 0 15px rgba(190, 80, 255, 0.6), inset 0 3px 5px rgba(255,255,255,0.4);
+}
+#startGameButton:hover {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
